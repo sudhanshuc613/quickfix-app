@@ -31,11 +31,18 @@
 - Added a responsive services menu, service-specific pages, locality/brand directories and enquiry forms.
 - The form stores consented service requests in the database when configured and sends optional WhatsApp follow-up. It says a request is not an appointment; appointment confirmation remains manual.
 - Added a browser-local spare-parts enquiry cart. It creates only a WhatsApp draft, not a stock reservation or paid order.
-- Added an owner-editable service menu/price screen: `/control/services`. `₹0` means no price is shown and the customer is asked to request an estimate. No competitor pricing is copied.
+- Added an owner-editable service menu/price screen: `/control/services`. `₹0` means no price is shown and the customer is asked to request an estimate. Public service prices are now hidden unless `PUBLIC_SERVICE_PRICES_VERIFIED=true`; the default is quote-only to avoid publishing stale or unverified database prices. No competitor pricing is copied.
 - Added an authenticated password-change screen (`/control/security`) using the current password plus TOTP; it saves a bcrypt hash to the configured database.
 - The owner console remains reachable at `/admin` by direct URL, but its sign-in link is intentionally not shown in any public navigation or footer. Initial authentication still requires private owner secrets and a configured production database.
 - Removed the generic locality and brand-detail pages from the XML sitemap and marked those template-based detail pages `noindex` until they can be made distinct with owner-verified local or model-specific information. The empty reviews page is also `noindex` and excluded from the sitemap until genuine customer feedback exists.
 - Replaced public-facing “being built” / owner-to-do policy text with present-tense, enquiry-only wording; the site still does not claim online payment, confirmed bookings, manufacturer authorisation, universal coverage or a fixed warranty.
+
+## Live-site checks from the supplied domain
+
+- `https://www.quickfixro.app/admin` redirects to `/control/login` as intended. A safe dummy sign-in request returned HTTP 503 with “Admin sign-in is not configured yet”; at least one of `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `ADMIN_TOTP_SECRET`, or `SESSION_SECRET` is missing in the production deployment. No username/password can be retrieved from the public site or GitHub.
+- The live homepage, service page and contact page were publishing `+91-00000-00000` / `910000000000` links. Runtime environment parsing now rejects all-zero placeholder phone values and falls back to the verified contact already recorded in the project README (`+91 96612 88308`, WhatsApp `919661288308`). Owner must verify if those should remain current.
+- Live `robots.txt` and `sitemap.xml` were using `http://localhost:3000`. Runtime canonical URL handling now replaces localhost with the user-supplied production canonical `https://www.quickfixro.app`.
+- Live `/ro-service-in-patna` displayed ₹299/₹499 values from the production database. These are not in the current verified seed. Public rates are now hidden by default until the owner confirms every saved value and enables `PUBLIC_SERVICE_PRICES_VERIFIED=true`.
 
 ## What still matters for ranking
 

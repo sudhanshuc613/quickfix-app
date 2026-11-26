@@ -121,10 +121,11 @@ Vercel's normal project-import flow connects a Git repository; **do not upload t
    | `ADMIN_PASSWORD_HASH` | bcrypt hash generated locally |
    | `ADMIN_TOTP_SECRET` | Base32 TOTP secret from the generator |
    | `SESSION_SECRET` | Random secret from the generator |
-   | `NEXT_PUBLIC_SITE_URL` | Your final HTTPS URL, e.g. `https://quickfix.in` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://www.quickfixro.app` (the production canonical URL) |
    | `NEXT_PUBLIC_BUSINESS_PHONE` | `+91 96612 88308` (or owner-approved replacement) |
    | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `919661288308` (digits only, country code included) |
    | `NEXT_PUBLIC_BUSINESS_ADDRESS` | Verified public address or service-area wording (do not guess a street address) |
+   | `PUBLIC_SERVICE_PRICES_VERIFIED` | Keep unset/`false` until every saved starting price is confirmed; only then set `true` |
    | `CLOUDINARY_CLOUD_NAME` | Optional: Cloudinary cloud name for signed admin product-image uploads |
    | `CLOUDINARY_API_KEY` | Optional: Cloudinary upload API key |
    | `CLOUDINARY_API_SECRET` | Optional, sensitive: server-only Cloudinary secret |

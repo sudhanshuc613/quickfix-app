@@ -270,10 +270,11 @@ Vercel project → **Settings → Environment Variables**. Har variable add kart
 | `ADMIN_PASSWORD_HASH` | Step 3B ka bcrypt output; raw password nahi | Private secret |
 | `ADMIN_TOTP_SECRET` | Step 3A ka Base32 secret | Private secret—Vercel masked/sensitive rakho |
 | `SESSION_SECRET` | Step 3A ka random output | Private secret—Vercel masked/sensitive rakho |
-| `NEXT_PUBLIC_SITE_URL` | Pehle `https://YOUR-PROJECT.vercel.app`; custom domain baad mein | Public canonical URL |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.quickfixro.app` | Public canonical URL |
 | `NEXT_PUBLIC_BUSINESS_PHONE` | Real customer phone, `+91...` | Public |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp digits, `91...`, no plus/spaces | Public |
 | `NEXT_PUBLIC_BUSINESS_ADDRESS` | Verified public address/service-area wording | Public |
+| `PUBLIC_SERVICE_PRICES_VERIFIED` | Keep `false` unless every saved starting price is verified by the owner | Server-only |
 
 **Environment checkboxes:** Production ko zaroor select karo. Preview ko select karna ho toh demo/test credentials aur non-production DB use karo. Production database URL ko random preview deployments se share na karna better hai. `NEXT_PUBLIC_` values browser mein visible hoti hain—sirf public phone/address ke liye. `DATABASE_URL`, `DIRECT_URL`, hashes/2FA/session secrets kabhi `NEXT_PUBLIC_` prefix se nahi.
 

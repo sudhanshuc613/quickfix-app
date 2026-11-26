@@ -9,7 +9,15 @@ import { AddToCartButton } from '@/components/add-to-cart-button';
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }> };
 async function getProduct(slug: string) { return prisma.product.findFirst({ where: { slug, status: 'PUBLISHED' }, include: { brand: true, category: true } }); }
-export async function generateMetadata({ params }: Props): Promise<Metadata> { const { slug } = await params; const p = await getProduct(slug); return p ? { title: p.seoTitle || `${p.name} | QuickFix RO Parts`, description: p.seoDescription || p.description.slice(0, 155) || `Enquire about ${p.name} compatibility and current availability.` } : { title: 'RO Part | QuickFix' }; }
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = await getProduct(slug);
+  return p ? {
+    title: p.seoTitle || `${p.name} | QuickFix RO Parts`,
+    description: p.seoDescription || p.description.slice(0, 155) || `Enquire about ${p.name} compatibility and current availability.`,
+    robots: { index: p.stock > 0, follow: true }
+  } : { title: 'RO Part | QuickFix', robots: { index: false, follow: true } };
+}
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const [product, profile] = await Promise.all([getProduct(slug), getBusinessProfile()]);
