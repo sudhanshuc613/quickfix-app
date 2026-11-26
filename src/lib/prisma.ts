@@ -3,8 +3,10 @@ import { PrismaClient } from '@/generated/prisma/client';
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 function createPrismaClient() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) throw new Error('DATABASE_URL is not set.');
+  // Safe development/preview fallback: this is a deliberately non-routable local URL,
+  // not a database credential. Public pages can render without DB setup; write/read
+  // workflows remain unavailable until a real DATABASE_URL is configured.
+  const connectionString = process.env.DATABASE_URL || 'postgresql://quickfix:quickfix@127.0.0.1:5432/quickfix?connect_timeout=2';
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
 

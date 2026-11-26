@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { authenticator } from 'otplib';
 import { z } from 'zod';
 import { createAdminSession, COOKIE_NAME } from '@/lib/admin-session';
+import { getAdminCredentials } from '@/lib/admin-credentials';
 
 export const runtime = 'nodejs';
 const bodySchema = z.object({
@@ -26,22 +27,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Enter a valid username, password, and six-digit authenticator code.' }, { status: 400 });
   }
 
-  const expectedUser = process.env.ADMIN_USERNAME;
-  const passwordHash = process.env.ADMIN_PASSWORD_HASH;
-  const totpSecret = process.env.ADMIN_TOTP_SECRET;
-  if (!expectedUser || !passwordHash || !totpSecret || !process.env.SESSION_SECRET) {
-    return NextResponse.json({ error: 'Admin sign-in is not configured yet. Set the admin secrets in the deployment environment.' }, { status: 503 });
-  }
+  const credentials = await getAdminCredentials();
+  if (!credentials) return NextResponse.json({ error: 'Admin sign-in is not configured yet. Set the admin secrets in the deployment environment.' }, { status: 503 });
 
-  const usernameOk = parsed.username === expectedUser;
-  const passwordOk = await bcrypt.compare(parsed.password, passwordHash).catch(() => false);
-  const totpOk = authenticator.check(parsed.totp, totpSecret);
+  const usernameOk = parsed.username === credentials.username;
+  const passwordOk = await bcrypt.compare(parsed.password, credentials.passwordHash).catch(() => false);
+  const totpOk = authenticator.check(parsed.totp, credentials.totpSecret);
   if (!usernameOk || !passwordOk || !totpOk) {
     // Configure platform-level rate limiting/WAF before exposing this endpoint publicly.
     return NextResponse.json({ error: 'Sign-in details are incorrect.' }, { status: 401 });
   }
 
-  const token = await createAdminSession(expectedUser);
+  const token = await createAdminSession(credentials.username);
   const response = NextResponse.json({ ok: true });
   response.cookies.set(COOKIE_NAME, token, {
     httpOnly: true,

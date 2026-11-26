@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/areas/${area.slug}` },
     description: `Enquire about RO repair, installation, AMC and water purifier service in ${area.name}, Patna. Confirm address coverage, appointment availability, visit charges and parts before booking.`,
     keywords: [`RO service in ${area.name} Patna`, `RO repair ${area.name}`, `water purifier service ${area.name} Patna`, `RO installation ${area.name} Patna`, `RO AMC ${area.name}`],
+    robots: { index: false, follow: true },
     openGraph: { title: `RO Service in ${area.name}, Patna | QuickFix`, description: `Locality-specific RO service enquiry guide for ${area.name}, Patna.` }
   };
 }

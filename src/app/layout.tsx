@@ -7,9 +7,9 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
   icons: { icon: '/favicon.svg' },
-  openGraph: { type: 'website', locale: 'en_IN', siteName: 'QuickFix', title: 'QuickFix RO Service in Patna', description: 'RO repair, installation, AMC and genuine spare parts in Patna.', images: ['/images/quickfix-hero-water-purifier.jpg'] },
-  title: { default: 'QuickFix RO Service in Patna', template: '%s | QuickFix' },
-  description: 'Trusted RO water purifier repair, installation, AMC and spare parts in Patna. Call QuickFix to request a service visit.',
+  openGraph: { type: 'website', locale: 'en_IN', siteName: 'QuickFix', title: 'QuickFix RO Service Enquiries in Patna', description: 'Enquire about independent RO repair, installation, maintenance and purifier parts in Patna.', images: ['/images/quickfix-hero-water-purifier.jpg'] },
+  title: { default: 'QuickFix RO Service Enquiries in Patna', template: '%s | QuickFix' },
+  description: 'Enquire about independent RO purifier repair, installation, maintenance and spare parts in Patna. Confirm address, availability and charges with QuickFix.',
   robots: { index: true, follow: true },
 };
 

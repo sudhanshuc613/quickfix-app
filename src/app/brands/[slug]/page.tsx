@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const brand = getBrand(slug);
   if (!brand) return { title: 'Brand RO Service | QuickFix' };
-  return { title: `${brand.name} RO Service in Patna | QuickFix`, alternates: { canonical: `/brands/${brand.slug}` }, description: `Enquire about independent repair and maintenance support for ${brand.name} water purifiers in Patna. Confirm model compatibility, availability and charges before booking.` };
+  return { title: `${brand.name} RO Service in Patna | QuickFix`, alternates: { canonical: `/brands/${brand.slug}` }, description: `Enquire about independent repair and maintenance support for ${brand.name} water purifiers in Patna. Confirm model compatibility, availability and charges before booking.`, robots: { index: false, follow: true } };
 }
 export default async function BrandPage({ params }: Props) {
   const { slug } = await params;
