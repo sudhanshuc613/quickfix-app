@@ -102,7 +102,7 @@ model Locality {
   slug           String   @unique
   description    String   @default("")
   responseHours  Int      @default(4)
-startingPrice  Int       @default(0)
+  startingPrice  Int      @default(299)
   active         Boolean  @default(true)
   seoTitle       String?
   seoDescription String?

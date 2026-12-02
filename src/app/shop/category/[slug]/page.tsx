@@ -5,21 +5,7 @@ import { prisma } from '@/lib/prisma';
 import { PublicFooter, PublicHeader } from '@/components/seo-page';
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  try {
-    const category = await prisma.category.findUnique({ where: { slug, active: true }, select: { id: true, name: true } });
-    if (!category) return { title: 'RO Parts Category | QuickFix', robots: { index: false, follow: true } };
-    const count = await prisma.product.count({ where: { categoryId: category.id, status: 'PUBLISHED', stock: { gt: 0 } } });
-    return {
-      title: `${category.name} | RO Parts Shop | QuickFix`,
-      description: `Browse published ${category.name.toLowerCase()} listings. Confirm model compatibility, stock and price with QuickFix.`,
-      robots: { index: count > 0, follow: true }
-    };
-  } catch {
-    return { title: 'RO Parts Category | QuickFix', robots: { index: false, follow: true } };
-  }
-}
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const { slug } = await params; let c = null; try { c = await prisma.category.findUnique({ where: { slug } }); } catch { /* Empty demo catalogue when database is not configured. */ } return { title: c ? `${c.name} | RO Parts Shop | QuickFix` : 'RO Parts Category | QuickFix', description: c ? `Browse published ${c.name.toLowerCase()} listings. Confirm model compatibility, stock and price with QuickFix.` : 'Browse RO spare parts categories.' }; }
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
   const pageData = await (async () => {

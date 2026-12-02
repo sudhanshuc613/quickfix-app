@@ -4,9 +4,8 @@ import { PublicFooter, PublicHeader } from '@/components/seo-page';
 import { localityPages } from '@/lib/patna-localities';
 
 export const metadata: Metadata = {
-  title: 'Patna RO Service Areas | QuickFix',
+  title: 'Patna RO Service Areas | Locality Enquiry Pages',
   alternates: { canonical: '/areas' },
-  robots: { index: false, follow: true },
   description: 'Find RO repair, installation and purifier service enquiry information by locality across Patna. Confirm address coverage and charges before arranging a visit.'
 };
 

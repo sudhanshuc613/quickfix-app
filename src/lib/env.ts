@@ -1,43 +1,18 @@
 import { z } from 'zod';
 
-const CANONICAL_SITE_URL = 'https://www.quickfixro.app';
-const VERIFIED_BUSINESS_PHONE = '+91 96612 88308';
-const VERIFIED_WHATSAPP_NUMBER = '919661288308';
-
-function resolvePublicSiteUrl() {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!configured) return CANONICAL_SITE_URL;
-  try {
-    const parsed = new URL(configured);
-    if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1' || parsed.hostname === '0.0.0.0') {
-      // Production had a localhost value configured; never publish it as canonical/sitemap URLs.
-      return CANONICAL_SITE_URL;
-    }
-    return parsed.origin;
-  } catch {
-    return CANONICAL_SITE_URL;
-  }
-}
-
-function validPublicNumber(value: string | undefined, fallback: string) {
-  if (!value?.trim()) return fallback;
-  const digits = value.replace(/\D/g, '');
-  const subscriberNumber = digits.startsWith('91') && digits.length > 10 ? digits.slice(2) : digits;
-  // Reject placeholder values such as +91 00000 00000 / 910000000000.
-  if (subscriberNumber.length < 10 || /^0+$/.test(subscriberNumber)) return fallback;
-  return value.trim();
-}
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const vercelSiteUrl = vercelHost ? `https://${vercelHost}` : 'http://localhost:3000';
 
 const publicEnv = z.object({
-  NEXT_PUBLIC_SITE_URL: z.string().url(),
-  NEXT_PUBLIC_BUSINESS_PHONE: z.string().min(10),
-  NEXT_PUBLIC_WHATSAPP_NUMBER: z.string().min(10),
+  NEXT_PUBLIC_SITE_URL: z.string().url().default(vercelSiteUrl),
+  NEXT_PUBLIC_BUSINESS_PHONE: z.string().default('+91 96612 88308'),
+  NEXT_PUBLIC_WHATSAPP_NUMBER: z.string().default('919661288308'),
   NEXT_PUBLIC_BUSINESS_ADDRESS: z.string().default('Patna, Bihar')
 });
 
 export const env = publicEnv.parse({
-  NEXT_PUBLIC_SITE_URL: resolvePublicSiteUrl(),
-  NEXT_PUBLIC_BUSINESS_PHONE: validPublicNumber(process.env.NEXT_PUBLIC_BUSINESS_PHONE, VERIFIED_BUSINESS_PHONE),
-  NEXT_PUBLIC_WHATSAPP_NUMBER: validPublicNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, VERIFIED_WHATSAPP_NUMBER),
+  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || vercelSiteUrl,
+  NEXT_PUBLIC_BUSINESS_PHONE: process.env.NEXT_PUBLIC_BUSINESS_PHONE || '+91 96612 88308',
+  NEXT_PUBLIC_WHATSAPP_NUMBER: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919661288308',
   NEXT_PUBLIC_BUSINESS_ADDRESS: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || 'Patna, Bihar'
 });
