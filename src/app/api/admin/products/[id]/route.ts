@@ -10,7 +10,9 @@ const inputSchema = z.object({
   price: z.coerce.number().int().nonnegative(), mrp: z.preprocess((value) => value === '' || value === undefined ? null : value, z.coerce.number().int().nonnegative().nullable()),
   stock: z.coerce.number().int().nonnegative().default(0), gstPercent: z.coerce.number().min(0).max(100).default(18),
   hsn: z.string().trim().max(32).optional().default(''), categoryId: z.string().trim().optional().default(''), brandId: z.string().trim().optional().default(''),
-  imageUrl: z.union([z.string().url().max(1000), z.literal(''), z.null()]).optional(), status: z.enum(['DRAFT','PUBLISHED','ARCHIVED']).default('DRAFT'),
+  imageUrl: z.union([z.string().url().max(1000), z.literal(''), z.null()]).optional(),
+  galleryUrls: z.array(z.string().url().max(1000)).max(8).default([]), specifications: z.array(z.string().trim().min(1).max(240)).max(30).default([]),
+  status: z.enum(['DRAFT','PUBLISHED','ARCHIVED']).default('DRAFT'),
   seoTitle: z.string().trim().max(160).optional().default(''), seoDescription: z.string().trim().max(320).optional().default('')
 });
 const slugify = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 180);
@@ -32,7 +34,7 @@ export async function PATCH(request: NextRequest, { params }: Context) {
         price: p.price, mrp: p.mrp ?? null,
         stock: p.stock, gstPercent: p.gstPercent, hsn: p.hsn || null,
         categoryId: p.categoryId || null, brandId: p.brandId || null,
-        imageUrl: p.imageUrl || null, status: p.status,
+        imageUrl: p.imageUrl || null, galleryUrls: p.galleryUrls, specifications: p.specifications, status: p.status,
         seoTitle: p.seoTitle || null, seoDescription: p.seoDescription || null
       } });
       const delta = p.stock - current.stock;

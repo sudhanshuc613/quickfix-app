@@ -80,3 +80,13 @@ Reviewed the live QuickFix domain `https://www.quickfixro.app`, the provided Goo
 - Existing photo-style site assets are explicitly marked illustrative; no competitor photographs or unlicensed stock photos were copied. They are not photographs of QuickFix staff or proof of a real completed job. Replace them with owner-provided photos of the actual technician, work, purifier and parts when available.
 - Search Console's domain TXT verification string belongs in the authoritative DNS provider's TXT records (usually host/name `@`, exact Google-provided value, default TTL), not in website source, sitemap, or public page metadata. Once propagated, click Verify in Search Console. DNS changes can take time; retry later if needed.
 - Follow-up checks after the visual/contact change: typecheck and production build passed; local homepage responded HTTP 200 and server-rendered the clickable phone CTA and Open Graph title. `npm audit --omit=dev --audit-level=high` passed. No DNS record was changed from this workspace.
+
+## Follow-up admin-console expansion (source only)
+
+- Added a responsive owner-workspace layout with navigation, operational metrics, latest service enquiries/orders and low-stock counts.
+- Expanded product editor/storage with up to eight photo URLs, line-based specifications, SEO fields, stock and archive/restore. Secure uploads remain optional and require owner Cloudinary credentials.
+- Added site-default/homepage SEO settings stored in the admin Settings table; product meta is per product. Other fixed service pages remain source-managed.
+- Added a private customer directory for contacts attached to manual customer-confirmed orders; incoming service requests stay in a separate Enquiries area.
+- Added a manual order ledger with customer/address/items, catalog-derived price, owner-entered shipping, stock reservation/cancellation restock, status/payment tracking and audit logs. Payment status starts Pending; no gateway or online checkout was added. Tax is not calculated in the ledger and must be confirmed by the owner.
+- Added three additive PostgreSQL fields (`Product.galleryUrls`, `Product.specifications`, `Order.adminNote`). Production must receive an owner-reviewed additive schema sync before these new APIs/forms are used. Procedure is documented in `docs/admin-console-operator-guide-hi.md`.
+- Verification: `npm run typecheck`, production build, and `npm audit --omit=dev --audit-level=high` passed in this workspace. Database-backed admin writes were not exercised against the owner's live database. No commit, push, deployment or DB migration was performed.

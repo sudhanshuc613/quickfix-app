@@ -6,8 +6,12 @@ import { brands } from '@/lib/public-content';
 import { FloatingContact, PublicHeader } from '@/components/seo-page';
 import { QuickEnquiryForm } from '@/components/quick-enquiry-form';
 import type { Metadata } from 'next';
+import { getSiteSeo } from '@/lib/site-seo';
 
-export const metadata: Metadata = { title: 'RO Repair & Service in Patna | QuickFix RO Care', alternates: { canonical: '/' }, description: 'Enquire about RO repair, installation, filter replacement and maintenance in Patna. Call QuickFix at +91 96612 88308 to check availability and estimates.', openGraph: { title: 'RO Repair & Service in Patna | QuickFix RO Care', description: 'Enquire about RO repair, installation, filter replacement and maintenance in Patna. Call QuickFix at +91 96612 88308 to check availability and estimates.', url: '/', images: ['/images/quickfix-hero-water-purifier.jpg'] }, twitter: { card: 'summary_large_image', title: 'RO Repair & Service in Patna | QuickFix RO Care', description: 'Enquire about RO repair, installation, filter replacement and maintenance in Patna.' } };
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSiteSeo();
+  return { title: seo.homeTitle, alternates: { canonical: '/' }, description: seo.homeDescription, openGraph: { title: seo.homeTitle, description: seo.homeDescription, url: '/', images: ['/images/quickfix-hero-water-purifier.jpg'] }, twitter: { card: 'summary_large_image', title: seo.homeTitle, description: seo.homeDescription } };
+}
 
 
 export default async function Home() {

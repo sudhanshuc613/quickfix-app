@@ -17,6 +17,8 @@ const productInput = z.object({
   categoryId: z.string().trim().optional().default(''),
   brandId: z.string().trim().optional().default(''),
   imageUrl: z.union([z.string().url().max(1000), z.literal(''), z.null()]).optional(),
+  galleryUrls: z.array(z.string().url().max(1000)).max(8).default([]),
+  specifications: z.array(z.string().trim().min(1).max(240)).max(30).default([]),
   status: z.enum(['DRAFT','PUBLISHED','ARCHIVED']).default('DRAFT'),
   seoTitle: z.string().trim().max(160).optional().default(''),
   seoDescription: z.string().trim().max(320).optional().default('')
@@ -47,7 +49,7 @@ export async function POST(request: NextRequest) {
         price: p.price, mrp: p.mrp ?? null,
         stock: p.stock, gstPercent: p.gstPercent, hsn: p.hsn || null,
         categoryId: p.categoryId || null, brandId: p.brandId || null,
-        imageUrl: p.imageUrl || null, status: p.status,
+        imageUrl: p.imageUrl || null, galleryUrls: p.galleryUrls, specifications: p.specifications, status: p.status,
         seoTitle: p.seoTitle || null, seoDescription: p.seoDescription || null
       } });
       if (p.stock > 0) await tx.inventoryEntry.create({ data: { productId: created.id, delta: p.stock, reason: 'Initial stock on product creation' } });
