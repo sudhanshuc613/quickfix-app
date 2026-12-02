@@ -5,7 +5,13 @@ import { prisma } from '@/lib/prisma';
 export const telephoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;
 
 export type BusinessProfile = { name: string; legalName: string; gstin: string; state: string; pinCode: string; phone: string; whatsapp: string; email: string; address: string; hours: string };
-const defaults: BusinessProfile = { name: 'QuickFix RO Care', legalName: '', gstin: '', state: 'Bihar', pinCode: '', phone: env.NEXT_PUBLIC_BUSINESS_PHONE, whatsapp: env.NEXT_PUBLIC_WHATSAPP_NUMBER, email: '', address: env.NEXT_PUBLIC_BUSINESS_ADDRESS, hours: 'Call or WhatsApp to confirm current availability' };
+const defaults: BusinessProfile = { name: 'QuickFix RO Care', legalName: '', gstin: '', state: 'Bihar', pinCode: '800014', phone: env.NEXT_PUBLIC_BUSINESS_PHONE, whatsapp: env.NEXT_PUBLIC_WHATSAPP_NUMBER, email: '', address: env.NEXT_PUBLIC_BUSINESS_ADDRESS, hours: 'Call or WhatsApp to confirm current availability' };
+
+function publicAddress(value: unknown) {
+  if (typeof value !== 'string' || !value.trim()) return defaults.address;
+  const address = value.trim();
+  return /^(?:patna(?:,\s*bihar)?|bihar)(?:\s+\d{6})?(?:,?\s*india)?$/i.test(address) ? defaults.address : address;
+}
 
 export const getBusinessProfile = cache(async (): Promise<BusinessProfile> => {
   try {
@@ -21,7 +27,7 @@ export const getBusinessProfile = cache(async (): Promise<BusinessProfile> => {
       phone: typeof stored.phone === 'string' && !stored.phone.includes('00000') ? stored.phone : defaults.phone,
       whatsapp: typeof stored.whatsapp === 'string' && !stored.whatsapp.includes('000000') ? stored.whatsapp : defaults.whatsapp,
       email: typeof stored.email === 'string' ? stored.email : defaults.email,
-      address: typeof stored.address === 'string' ? stored.address : defaults.address,
+      address: publicAddress(stored.address),
       hours: typeof stored.hours === 'string' && stored.hours.trim() && !/^hours to be confirmed$/i.test(stored.hours.trim()) ? stored.hours : defaults.hours
     };
   } catch { return defaults; }

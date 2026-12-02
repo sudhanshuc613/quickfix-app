@@ -81,6 +81,36 @@ Reviewed the live QuickFix domain `https://www.quickfixro.app`, the provided Goo
 - Search Console's domain TXT verification string belongs in the authoritative DNS provider's TXT records (usually host/name `@`, exact Google-provided value, default TTL), not in website source, sitemap, or public page metadata. Once propagated, click Verify in Search Console. DNS changes can take time; retry later if needed.
 - Follow-up checks after the visual/contact change: typecheck and production build passed; local homepage responded HTTP 200 and server-rendered the clickable phone CTA and Open Graph title. `npm audit --omit=dev --audit-level=high` passed. No DNS record was changed from this workspace.
 
+## SEO implementation follow-up — 11 November 2026
+
+### Live-site snapshot before these source edits
+
+- QuickFix `robots.txt` permits site crawling except `/api/` and points to the canonical sitemap.
+- The sitemap had 11 URLs; each returned HTTP 200, self-canonical, index/follow metadata. It omitted thin/noindex brand and locality directories and had no static `lastmod` values. No sitemap/robots change was needed.
+- The homepage emitted `Organization` and `WebSite` JSON-LD, with Patna as service area but no street address. Contact content showed only “Patna, Bihar.”
+- Local competitor results/pages reviewed included Urban Company, Patna RO Service Center, HomeSpark, Aqua Perl/ROKADoctor, RO Care India and other local providers. Competitor pages commonly emphasize service type, prices, locality coverage, testimonials or trust claims; QuickFix should only publish verified prices, real service evidence and genuine reviews. Their copy/assets/claims were not reused.
+
+### Source changes in this follow-up
+
+- The owner-confirmed address `Bailey Road, MLA Colony, Raja Bazar, Indrapuri, Patna, Bihar 800014, India` is now the safe public fallback in `src/lib/env.ts` and `.env.example`. Old city-only values saved in the business profile fall back to this full address; other explicit profile addresses remain configurable.
+- `src/lib/seo-schema.ts` now emits one `LocalBusiness` entity using that PostalAddress, Patna service area and the existing verified phone. It intentionally does not invent opening hours, coordinates, ratings, reviews, affiliations or a walk-in promise. The visible `/contact` page distinguishes the business address from service coverage and says to contact the team before visiting.
+- `src/app/layout.tsx` retains canonical metadata and robots settings, improves global Open Graph/Twitter image metadata, and includes the authorized Google HTML/meta verification token. This token does not itself prove Search Console verification; after deployment, the owner must click Verify. DNS TXT verification is a separate method.
+- Existing safe crawl rules and the 11-URL sitemap strategy remain unchanged. Locality and brand template routes remain noindex and are not added to the sitemap; avoid near-duplicate doorway pages.
+
+### Validation and release status
+
+- `npm run typecheck` passed.
+- `npm run build` passed on the workspace runtime Node 20.20.2. The project declares Node `>=22`; use Node 22+ for the user's repeatable local deployment build.
+- These edits are source-only. No Git commit/push, live deployment, Search Console verification, DNS update or ranking outcome is claimed.
+
+### Remaining local-SEO actions
+
+1. Confirm the Google Business Profile has the same real address/contact details and uses the correct business/service-area configuration.
+2. Extract the source update into the existing checked-out repository, review `git status`, run Node 22+ typecheck/build, then use the guarded `APPLY.ps1` only after checking its remote, branch and listed changes. Approve the production push only if intended.
+3. After deployment, inspect the public contact page, homepage JSON-LD, canonical host, `/robots.txt` and `/sitemap.xml`. Click Verify in Search Console for the HTML/meta method, submit the sitemap and inspect the main page URLs. These actions are not guaranteed indexing or ranking.
+4. Keep genuine customer reviews, original content/photos, accurate coverage, current prices/terms, contact details and business profile consistent. Never create a separate page/profile for every locality or claim #1 rankings.
+- Verification method clarification: a Google **Domain property** normally uses the TXT record from Search Console and must be added at the authoritative DNS host. A separate authorized HTML/meta verification token may be added as a `google-site-verification` meta tag; deployment alone does not verify the property, so the owner must still click Verify and confirm success.
+
 ## Follow-up admin-console expansion (source only)
 
 - Added a responsive owner-workspace layout with navigation, operational metrics, latest service enquiries/orders and low-stock counts.
