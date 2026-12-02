@@ -2,23 +2,44 @@ import type { MetadataRoute } from 'next';
 import { env } from '@/lib/env';
 import { prisma } from '@/lib/prisma';
 import { servicePages } from '@/lib/public-content';
+
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env.NEXT_PUBLIC_SITE_URL;
-  const core = ['', '/ro-service-in-patna', '/about', '/contact', '/faq', '/shop', '/areas', '/brands', '/privacy-policy', '/terms', '/refund-policy', '/shipping-policy', '/warranty-policy'];
-  let categories: { slug: string; updatedAt: Date }[] = [];
+  // Only canonical pages with indexable content belong here. Noindex policies, empty catalogues,
+  // thin locality/brand templates, cart, admin and API routes are intentionally omitted.
+  const corePaths = ['', '/ro-service-in-patna', '/about', '/contact', '/faq'];
+  let categories: { slug: string }[] = [];
   let products: { slug: string; updatedAt: Date }[] = [];
+  let hasProducts = false;
+
   try {
-    [categories, products] = await Promise.all([
-      prisma.category.findMany({ where: { active: true }, select: { slug: true } }).then((rows) => rows.map((row) => ({ slug: row.slug, updatedAt: new Date() }))),
-      prisma.product.findMany({ where: { status: 'PUBLISHED', stock: { gt: 0 } }, select: { slug: true, updatedAt: true }, take: 500 })
+    const [categoryRows, productRows, productCount] = await Promise.all([
+      prisma.category.findMany({
+        where: { active: true, products: { some: { status: 'PUBLISHED', stock: { gt: 0 } } } },
+        select: { slug: true }
+      }),
+      prisma.product.findMany({
+        where: { status: 'PUBLISHED', stock: { gt: 0 } },
+        select: { slug: true, updatedAt: true },
+        orderBy: { updatedAt: 'desc' },
+        take: 50000
+      }),
+      prisma.product.count({ where: { status: 'PUBLISHED', stock: { gt: 0 } } })
     ]);
-  } catch { /* Sitemap still serves stable pages while DB is temporarily unavailable. */ }
-  return [
-    ...core.map((path, index) => ({ url: `${base}${path}`, lastModified: new Date(), changeFrequency: index === 0 ? 'weekly' as const : 'monthly' as const, priority: index === 0 ? 1 : 0.75 })),
-    ...servicePages.map((service) => ({ url: `${base}/${service.slug}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.85 })),
-    ...categories.map((category) => ({ url: `${base}/shop/category/${category.slug}`, lastModified: category.updatedAt, changeFrequency: 'weekly' as const, priority: 0.55 })),
-    ...products.map((product) => ({ url: `${base}/shop/${product.slug}`, lastModified: product.updatedAt, changeFrequency: 'weekly' as const, priority: 0.6 }))
+    categories = categoryRows;
+    products = productRows;
+    hasProducts = productCount > 0;
+  } catch { /* Serve core local service URLs even if optional catalogue DB is unavailable. */ }
+
+  const urls: MetadataRoute.Sitemap = [
+    ...corePaths.map((path) => ({ url: `${base}${path}` })),
+    ...servicePages.map((service) => ({ url: `${base}/${service.slug}` })),
+    ...(hasProducts ? [{ url: `${base}/shop` }] : []),
+    ...categories.map((category) => ({ url: `${base}/shop/category/${category.slug}` })),
+    ...products.map((product) => ({ url: `${base}/shop/${product.slug}`, lastModified: product.updatedAt }))
   ];
+
+  return urls;
 }

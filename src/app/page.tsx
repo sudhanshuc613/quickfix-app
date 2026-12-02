@@ -2,28 +2,25 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { localityPages } from '@/lib/patna-localities';
 import { getBusinessProfile } from '@/lib/business-profile';
-import { env } from '@/lib/env';
 import { brands } from '@/lib/public-content';
 import { FloatingContact, PublicHeader } from '@/components/seo-page';
 import { QuickEnquiryForm } from '@/components/quick-enquiry-form';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'RO Service & Repair in Patna | QuickFix RO Care', alternates: { canonical: '/' }, description: 'Enquire about RO repair, installation, AMC and compatible spare parts in Patna. Call or WhatsApp QuickFix at 96612 88308.' };
+export const metadata: Metadata = { title: 'RO Repair & Service in Patna | QuickFix RO Care', alternates: { canonical: '/' }, description: 'Enquire about RO repair, installation, filter replacement and maintenance in Patna. Call QuickFix at +91 96612 88308 to check availability and estimates.', openGraph: { title: 'RO Repair & Service in Patna | QuickFix RO Care', description: 'Enquire about RO repair, installation, filter replacement and maintenance in Patna. Call QuickFix at +91 96612 88308 to check availability and estimates.', url: '/', images: ['/images/quickfix-hero-water-purifier.jpg'] }, twitter: { card: 'summary_large_image', title: 'RO Repair & Service in Patna | QuickFix RO Care', description: 'Enquire about RO repair, installation, filter replacement and maintenance in Patna.' } };
 
 
 export default async function Home() {
   const profile = await getBusinessProfile();
   const wa = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent('Hi QuickFix, I need RO service in Patna.')}`;
   const phoneLink = `tel:${profile.phone.replace(/[^+\d]/g, '')}`;
-  const localBusinessSchema = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: profile.name, telephone: profile.phone, url: env.NEXT_PUBLIC_SITE_URL, image: '/images/quickfix-hero-water-purifier.jpg', address: { '@type': 'PostalAddress', addressLocality: 'Patna', addressRegion: 'Bihar', addressCountry: 'IN' }, areaServed: { '@type': 'City', name: 'Patna' }, description: 'Independent RO water purifier repair, installation and maintenance enquiry service in Patna.' };
   return <main>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema).replace(/</g, '\\u003c') }} />
-    <div className="topline"><div className="container topinner"><span>Patna, Bihar · Home & Commercial RO Care</span><span className="top-right">{profile.hours}</span></div></div>
+    <div className="topline"><div className="container topinner"><span>Patna, Bihar · Home & Commercial RO Care</span><a className="top-phone" href={phoneLink} aria-label={`Call QuickFix at ${profile.phone}`}>☎ <span>Call QuickFix</span> <b>{profile.phone}</b></a><span className="top-right">{profile.hours}</span></div></div>
     <PublicHeader />
 
     <section className="hero"><div className="container hero-grid">
       <div className="hero-copy"><div className="eyebrow"><span className="pulse"></span> RO SERVICE ENQUIRIES · PATNA</div>
-        <h1>Clean water.<br/><span>Zero worries.</span></h1>
+        <h1>RO care in Patna.<br/><span>Made simpler.</span></h1>
         <p className="hero-lede">Request RO repair, installation or maintenance in Patna. The team will confirm availability, estimate and parts before work begins.</p>
         <div className="hero-actions"><a className="button button-orange" href={wa}>Request a service <span>→</span></a><a className="button button-light" href={phoneLink}>Call our team</a><Link className="button button-light" href="/shop">Shop parts</Link></div>
         <div className="proof"><span className="proof-mark">✓</span><div><b>Local service enquiries</b><small>Confirm availability for your address</small></div></div>
@@ -40,7 +37,9 @@ export default async function Home() {
     <section id="services" className="section services"><div className="container"><div className="section-head"><div><div className="eyebrow">HOW CAN WE HELP?</div><h2>Common RO service enquiries.</h2></div><p>Enquire about repair, installation, filter care and maintenance. Final scope depends on your model and address.</p></div><div className="service-cards">
       <article className="service-card featured"><div className="card-icon">⌁</div><span className="card-tag">REPAIR ENQUIRY</span><h3>RO repair</h3><p>Leaks, low flow, unusual taste or a unit that will not start. Share the symptoms and model for a diagnosis enquiry.</p><a href="/ro-repair-in-patna">Repair details <b>↗</b></a></article>
       <article className="service-card"><div className="card-icon aqua">◉</div><h3>Installation</h3><p>Enquire about a new purifier setup, shifting or re-installation. Confirm the job scope and material needs first.</p><a href="/ro-installation-in-patna">Installation details <b>↗</b></a></article>
-      <article className="service-card"><div className="card-icon green">✳</div><h3>AMC & filter care</h3><p>Planned maintenance and timely filter changes to help keep your purifier performing.</p><a href="/ro-amc-in-patna">Explore maintenance <b>↗</b></a></article>
+      <article className="service-card"><div className="card-icon green">✳</div><h3>AMC & maintenance</h3><p>Enquire about a maintenance plan; confirm visits, included labour, parts and exclusions in writing.</p><a href="/ro-amc-in-patna">Maintenance details <b>↗</b></a></article>
+      <article className="service-card"><div className="card-icon aqua">◌</div><h3>Filter replacement</h3><p>Share the purifier model so compatible filters or membranes can be checked before a quote.</p><a href="/ro-filter-replacement-in-patna">Filter enquiry <b>↗</b></a></article>
+      <article className="service-card"><div className="card-icon sand">↘</div><h3>Uninstallation</h3><p>Ask about safe purifier removal before moving, renovation or disposal.</p><a href="/ro-uninstallation-in-patna">Removal details <b>↗</b></a></article>
       <article className="service-card"><div className="card-icon sand">▦</div><h3>RO spare parts</h3><p>Need a membrane, pump or filter? Talk to us about compatible parts for your model.</p><a href="/shop">Browse parts <b>↗</b></a></article>
     </div></div></section>
 

@@ -1,4 +1,4 @@
 import { PolicyPage, policyMetadata } from '@/components/policy-page';
 const description = 'Information about delivery for spare-parts enquiries placed through QuickFix.';
-export const metadata = policyMetadata('Shipping Policy', description);
+export const metadata = policyMetadata('Shipping Policy', description, '/shipping-policy');
 export default function Page() { return <PolicyPage title="Shipping Policy" description={description} sections={[{ heading: 'Website orders', paragraphs: ['This website does not currently accept online orders or payment, and no delivery is booked through the site. A spare-parts enquiry or cart is not an order or stock reservation.'] }, { heading: 'Confirm delivery before purchase', paragraphs: ['For any purchase arranged directly with QuickFix, confirm in writing whether delivery is available to your PIN code, the delivery charge, expected timeframe, courier or handover method, and the process for delayed, damaged or missing items before paying. No delivery time or location coverage is promised by this page.'] }]} />; }

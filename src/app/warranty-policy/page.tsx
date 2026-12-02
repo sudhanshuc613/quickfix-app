@@ -1,4 +1,4 @@
 import { PolicyPage, policyMetadata } from '@/components/policy-page';
 const description = 'Information on how to confirm warranty coverage for RO service work and parts.';
-export const metadata = policyMetadata('Warranty Policy', description);
+export const metadata = policyMetadata('Warranty Policy', description, '/warranty-policy');
 export default function Page() { return <PolicyPage title="Warranty Policy" description={description} sections={[{ heading: 'Service work and parts', paragraphs: ['Warranty coverage, period, exclusions and support process depend on the specific job and part. Ask QuickFix to provide the applicable terms in writing before approving work or purchase, and keep the invoice or job sheet. This page does not promise a universal warranty.'] }, { heading: 'Manufacturer warranties', paragraphs: ['Independent repair or third-party parts may affect manufacturer coverage. Check the terms with the purifier manufacturer before proceeding where relevant. QuickFix does not claim manufacturer authorisation.'] }]} />; }

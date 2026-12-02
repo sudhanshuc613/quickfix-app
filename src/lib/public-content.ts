@@ -34,6 +34,28 @@ export const servicePages: ServicePageData[] = [
     ]
   },
   {
+    slug: 'ro-uninstallation-in-patna', imagePath: '/images/ro-installation-patna.jpg', imageAlt: 'Illustrative purifier disconnection and removal scene', label: 'RO uninstallation', title: 'RO Uninstallation in Patna',
+    summary: 'Enquire about safely disconnecting and removing a water purifier before shifting, renovation or disposal in Patna.',
+    intro: 'Share the purifier model, current address and whether the unit is being moved or retired. The team must confirm the visit, what disconnection/removal includes, and any packing or transport requirements before work is scheduled.',
+    steps: ['Send the purifier make/model, full address and reason for removal.', 'Confirm the appointment window and whether packing, transport or a second installation is required.', 'Ask for the written visit charge, scope and any exclusions before authorising removal.'],
+    faqs: [
+      { question: 'Can I move the removed purifier to another address?', answer: 'Enquire about transport and re-installation separately. Share both addresses so availability, material needs and charges can be confirmed.' },
+      { question: 'Does uninstallation include packing?', answer: 'Packing and transport are not assumed to be included. Confirm the exact scope and any extra charges before the visit.' },
+      { question: 'Should I disconnect the purifier myself?', answer: 'If you are unsure how to isolate its water and electrical connections safely, do not dismantle it. Ask the service team about a suitable visit.' }
+    ]
+  },
+  {
+    slug: 'ro-filter-replacement-in-patna', imagePath: '/images/ro-filter-maintenance.jpg', imageAlt: 'Illustrative RO filter and cartridge replacement scene', label: 'Filter or membrane replacement', title: 'RO Filter Replacement in Patna',
+    summary: 'Enquire about compatible RO filter, cartridge or membrane replacement in Patna after the purifier model and required part are checked.',
+    intro: 'Filter configuration and replacement parts differ by purifier model and usage. Share a photo of the model label, the part label if available, and any service history. Compatibility, stock and the estimate must be confirmed before fitting.',
+    steps: ['Share the purifier model, symptoms and the date of the last known filter service.', 'Ask the team to confirm the exact part, compatibility, availability and written price.', 'Approve the replacement and any additional work only after the scope is clear.'],
+    faqs: [
+      { question: 'Can you quote a filter replacement from the brand name alone?', answer: 'A brand can have many models and filter configurations. Share the full model or a product-label photo so the correct part can be checked.' },
+      { question: 'Are filters and membranes included in a service visit?', answer: 'Do not assume consumables are included. Ask for an itemised estimate that separates parts, labour and visit charges.' },
+      { question: 'How often should my purifier filters be changed?', answer: 'The schedule depends on the purifier manufacturer, model, usage and water conditions. Check the owner manual or ask a qualified technician to inspect the unit; this page does not set a universal interval.' }
+    ]
+  },
+  {
     slug: 'ro-amc-in-patna', imagePath: '/images/ro-filter-maintenance.jpg', imageAlt: 'Illustrative RO filter maintenance scene', label: 'AMC & maintenance', title: 'RO AMC in Patna',
     summary: 'Ask about annual maintenance and planned filter-care options for your water purifier in Patna.',
     intro: 'Maintenance needs differ by purifier model, usage and the parts already fitted. Share your model and service history to discuss the available plan, coverage, visit limits and exclusions before purchase.',

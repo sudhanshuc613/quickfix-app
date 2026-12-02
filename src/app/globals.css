@@ -41,3 +41,15 @@
 .rate-intro{max-width:790px;margin:12px 0 0;color:#70828a;font-size:12px;line-height:1.8}.rate-service-card{display:flex;flex-direction:column;min-height:280px}.rate-service-card .rate-label{margin:10px 0 5px;color:#55717a;font-size:11px}.rate-service-card .rate-label b{color:#153e56;font:800 18px Manrope}.rate-service-card>small{margin:0 0 14px;color:#89969a;font-size:9px;line-height:1.55}.rate-service-card>a{margin-top:auto}.service-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.service-admin-card{display:grid;gap:12px;padding:18px;border:1px solid #e4ebed;border-radius:9px;background:#fff}.service-admin-card label{display:grid;gap:6px;color:#435965;font-size:10px;font-weight:700}.service-admin-card input:not([type=checkbox]),.service-admin-card textarea{width:100%;padding:10px;border:1px solid #dce5e7;border-radius:5px;color:#253b49;font:11px 'DM Sans',sans-serif}.service-admin-card .service-active{display:flex;align-items:center;gap:8px}.service-admin-card .service-active input{accent-color:#168c9f}.service-admin-card .button{justify-self:start;border:0;cursor:pointer}.public-footer-links{row-gap:12px}
 @media(max-width:700px){.service-admin-grid{grid-template-columns:1fr}}
 .security-success{color:#168255!important}.security-error{color:#a23b32!important}
+
+/* Clear, tap-friendly phone contact in the top strip and primary navigation. */
+.topinner{gap:18px}
+.top-phone{display:inline-flex;align-items:center;gap:7px;color:#e6f3f5;white-space:nowrap;font-size:10px;letter-spacing:.02em}
+.top-phone b{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.top-phone:hover{color:#78dce3}
+.header-call{gap:7px!important}
+.header-call-icon{font-size:13px;color:#13899f}
+.header-phone-number{font-weight:800;white-space:nowrap}
+@media(max-width:1100px){.header-phone-number{display:none}}
+@media(max-width:800px){.topinner{height:38px;gap:12px}.topinner>span:first-child{display:none}.top-phone{font-size:11px}.public-nav-actions .header-call{display:inline-flex!important;height:37px;padding:0 9px}.public-nav-actions .header-phone-number{display:none}.public-nav-actions .header-call-label{display:inline}.public-nav-actions{gap:6px}}
+@media(max-width:520px){.topinner{justify-content:center}.top-right{display:none}.top-phone{font-size:11px}.public-nav-actions .header-cart{display:none}.public-nav-actions .header-call{padding:0 8px}.header-call-icon{font-size:15px}}
