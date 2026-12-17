@@ -9,8 +9,11 @@ import { brands } from '@/lib/public-content';
 import { breadcrumbSchema, serviceSchema } from '@/lib/seo-schema';
 
 type Props = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
-export function generateStaticParams() { return brands.map((brand) => ({ slug: brand.slug })); }
+// Avoid building every brand landing page in Vercel's limited build workers.
+// Pages are generated on first request and cached with a short revalidation window.
+export const dynamicParams = true;
+export const revalidate = 300;
+export function generateStaticParams() { return []; }
 function getBrand(slug: string) { return brands.find((brand) => brand.slug === slug); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
