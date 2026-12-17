@@ -12,7 +12,7 @@ export type ServicePageData = {
 
 export const servicePages: ServicePageData[] = [
   {
-    slug: 'ro-repair-in-patna', imagePath: '/images/ro-service-technician-patna.jpg', imageAlt: 'Illustrative RO repair inspection scene', label: 'RO repair', title: 'RO Repair in Patna',
+    slug: 'ro-repair-in-patna', imagePath: '/images/quickfix-ro-diagnosis-ai.jpg', imageAlt: 'Illustrative RO purifier and water TDS check at a kitchen counter', label: 'RO repair', title: 'RO Repair in Patna',
     summary: 'Get help diagnosing leaks, low flow, unusual taste and other home RO purifier problems in Patna.',
     intro: 'Tell us the purifier brand, model and symptoms. The team can confirm visit availability and explain the next steps before a repair is booked. Parts and repair work should be approved after diagnosis.',
     steps: ['Share your area, purifier brand/model and the issue.', 'Confirm a visit window with the QuickFix team.', 'Ask for the diagnosis and estimate before approving repair or replacement parts.'],
@@ -45,7 +45,7 @@ export const servicePages: ServicePageData[] = [
     ]
   },
   {
-    slug: 'ro-filter-replacement-in-patna', imagePath: '/images/ro-filter-maintenance.jpg', imageAlt: 'Illustrative RO filter and cartridge replacement scene', label: 'Filter or membrane replacement', title: 'RO Filter Replacement in Patna',
+    slug: 'ro-filter-replacement-in-patna', imagePath: '/images/quickfix-ro-parts-ai.jpg', imageAlt: 'Illustrative generic RO filter cartridges and fittings for model compatibility enquiries', label: 'Filter or membrane replacement', title: 'RO Filter Replacement in Patna',
     summary: 'Enquire about compatible RO filter, cartridge or membrane replacement in Patna after the purifier model and required part are checked.',
     intro: 'Filter configuration and replacement parts differ by purifier model and usage. Share a photo of the model label, the part label if available, and any service history. Compatibility, stock and the estimate must be confirmed before fitting.',
     steps: ['Share the purifier model, symptoms and the date of the last known filter service.', 'Ask the team to confirm the exact part, compatibility, availability and written price.', 'Approve the replacement and any additional work only after the scope is clear.'],

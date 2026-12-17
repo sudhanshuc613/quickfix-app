@@ -1,10 +1,10 @@
 import { prisma } from '@/lib/prisma';
 export type SiteSeo = { siteTitle: string; siteDescription: string; homeTitle: string; homeDescription: string };
 export const defaultSiteSeo: SiteSeo = {
-  siteTitle: 'QuickFix RO Care | RO Service in Patna',
-  siteDescription: 'Independent RO repair, installation and maintenance enquiries in Patna. Confirm service availability, scope and charges with QuickFix.',
-  homeTitle: 'RO Repair & Service in Patna | QuickFix RO Care',
-  homeDescription: 'Enquire about RO repair, installation, filter replacement and maintenance in Patna. Call QuickFix to confirm availability and estimates.'
+  siteTitle: 'QuickFix RO Care | Water Purifier Service, Patna',
+  siteDescription: 'Contact QuickFix RO Care for water purifier repair, installation, filter replacement and maintenance enquiries in Patna. Confirm address coverage and estimate before service.',
+  homeTitle: 'RO Repair & Water Purifier Service in Patna | QuickFix',
+  homeDescription: 'Enquire about RO repair, installation, filter replacement and maintenance in Patna. Share your purifier model and locality; confirm availability and charges before work.'
 };
 export async function getSiteSeo(): Promise<SiteSeo> {
   try {

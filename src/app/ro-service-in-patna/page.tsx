@@ -4,8 +4,7 @@ import { getBusinessProfile, telephoneHref } from '@/lib/business-profile';
 import { PublicFooter, PublicHeader } from '@/components/seo-page';
 import { prisma } from '@/lib/prisma';
 import { breadcrumbSchema, serviceSchema } from '@/lib/seo-schema';
-export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'RO Service in Patna | QuickFix', alternates: { canonical: '/ro-service-in-patna' }, description: 'Enquire about RO repair, installation, filter care and maintenance in Patna. Confirm model compatibility, visit availability and charges with QuickFix.' };
+export const metadata: Metadata = { title: 'RO Service & Repair in Patna | QuickFix', alternates: { canonical: '/ro-service-in-patna' }, description: 'Compare RO repair, purifier installation, filter replacement and maintenance enquiries in Patna. Share your model and area; confirm scope, availability and estimate before work.' };
 const destinations: Record<string, string> = { repair: '/ro-repair-in-patna', installation: '/ro-installation-in-patna', uninstallation: '/ro-uninstallation-in-patna', 'filter-change': '/ro-filter-replacement-in-patna', amc: '/ro-amc-in-patna', 'commercial-quote': '/commercial-ro-service-in-patna' };
 const fallback = [
   { slug: 'repair', name: 'RO Repair', description: 'Share symptoms such as leaks, low flow or unusual taste for a diagnosis enquiry.', basePrice: 0 },

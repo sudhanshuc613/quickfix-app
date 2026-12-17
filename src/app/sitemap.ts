@@ -3,7 +3,8 @@ import { env } from '@/lib/env';
 import { prisma } from '@/lib/prisma';
 import { servicePages } from '@/lib/public-content';
 
-export const dynamic = 'force-dynamic';
+// Catalogue changes need not trigger live DB queries on every crawler request.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env.NEXT_PUBLIC_SITE_URL;

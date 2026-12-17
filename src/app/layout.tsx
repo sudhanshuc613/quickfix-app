@@ -5,7 +5,8 @@ import { siteEntitySchema } from '@/lib/seo-schema';
 import { getBusinessProfile } from '@/lib/business-profile';
 import { getSiteSeo } from '@/lib/site-seo';
 
-export const dynamic = 'force-dynamic';
+// Cache public page HTML for 5 minutes, then refresh in the background. Admin/API routes can still opt into dynamic rendering.
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getSiteSeo();
