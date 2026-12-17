@@ -68,6 +68,14 @@ Keyword phrases below are **intent targets**, not measured search volumes. No pa
 - **Commercial:** `commercial RO service Patna`, `RO plant maintenance Patna` only where QuickFix actually handles the system; ask for capacity and site details.
 - **Area-modified:** Raja Bazar, Indrapuri, Bailey Road, Kankarbagh, Boring Road, Patliputra, Rajendra Nagar, Danapur and other verified areas. Use as service-area navigation and confirm coverage. Do not create/submit one near-identical indexable page per area.
 
+## Follow-up: user's Vercel build timeout
+
+The user later shared a production build log where Next.js retried static generation for `/areas/[slug]` and failed after 3 attempts when an individual locality route exceeded 60 seconds. This aligns with the source's prior `generateStaticParams()` returning roughly 97 locality slugs: build-time prerendering multiplied the profile/database query work and could hit the build worker limit. It is not evidence that a customer-facing area page itself is broken.
+
+- Updated the noindex locality route to return no build-time params, keep `dynamicParams = true`, and revalidate generated requests after 300 seconds. Locality pages are now generated on demand instead of all being built eagerly.
+- `npm run typecheck` and `npm run build` passed locally after the fix. The build route summary dropped from 147 generated static pages to 50; `/areas/[slug]` is on-demand SSG with 5-minute revalidation. Admin and API routes remain dynamic.
+- The updated PowerShell `APPLY.ps1` can preserve a non-Git folder using a timestamped backup, clone the approved GitHub repo, accept only expected prior uncommitted package files, run checks, and push only the explicit file allowlist. If a real unrelated repository change exists, it stops rather than staging it.
+
 ## Work included in this source update
 
 - Rebuilt homepage hero and navigation path to begin with the service/Patna intent; large tap-friendly call and WhatsApp, call button over photo, enquiry form, six service paths, process/estimate explanation, brand/model caveat, selected area links, human-readable FAQ, address/office block, contact/footer.

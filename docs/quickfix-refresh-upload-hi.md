@@ -1,6 +1,6 @@
 # QuickFix refresh — 4-line PowerShell upload
 
-ZIP extract folder mein `APPLY.ps1` hai. Script existing clone `Downloads\quickfix-upload-clean` par sirf package ki listed files overlay karta hai, repo/branch verify karta hai, Node 22+ check karta hai, typecheck/build chalata hai, aur successful checks ke baad wahi files commit/push karta hai. `.env.local`, credentials, database schema ya unrelated files push nahi karta. Vercel `main` se linked ho to production deployment start ho sakti hai.
+ZIP extract folder mein `APPLY.ps1` hai. Script existing clone `Downloads\quickfix-upload-clean` par sirf package ki listed files overlay karta hai; agar us naam ka folder hai par Git repo nahi, pehle timestamped backup banakar official GitHub repo clone karta hai. Repo/branch verify karke Node 22+ check, typecheck aur build chalata hai; successful checks ke baad listed files commit/push karta hai. Previous failed build se expected source files modified hon to retry allow karta hai; unrelated changes par rukta hai. `.env.local`, credentials, database schema ya unrelated files push nahi karta. Vercel `main` se linked ho to production deployment start ho sakti hai.
 
 1. ZIP ko Downloads mein save karo.
 2. Neeche ka block paste karo. Yeh sirf temporary extracted update folder delete/recreate karta hai, Git repo delete nahi karta.

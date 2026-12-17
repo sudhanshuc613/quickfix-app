@@ -7,9 +7,12 @@ import { localityPages } from '@/lib/patna-localities';
 import { breadcrumbSchema, serviceSchema } from '@/lib/seo-schema';
 import { QuickEnquiryForm } from '@/components/quick-enquiry-form';
 
-export const dynamicParams = false;
+// Locality guides are intentionally noindex. Do not prerender nearly 100 near-duplicate routes during production build;
+// generate them on demand and revalidate the cached response periodically instead.
+export const dynamicParams = true;
+export const revalidate = 300;
 type Props = { params: Promise<{ slug: string }> };
-export function generateStaticParams() { return localityPages.map(({ slug }) => ({ slug })); }
+export function generateStaticParams() { return []; }
 function findArea(slug: string) { return localityPages.find((area) => area.slug === slug); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
