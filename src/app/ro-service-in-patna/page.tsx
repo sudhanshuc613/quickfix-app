@@ -18,10 +18,14 @@ export default async function RoServicePatna() {
   const profile = await getBusinessProfile();
   const publishPrices = process.env.PUBLIC_SERVICE_PRICES_VERIFIED === 'true';
   let services = fallback;
-  try {
-    const rows = await prisma.service.findMany({ where: { active: true }, orderBy: { name: 'asc' }, select: { slug: true, name: true, description: true, basePrice: true } });
-    if (rows.length) services = rows.map((service) => ({ ...service, basePrice: publishPrices ? service.basePrice : 0 }));
-  } catch { /* Public page remains quote-only without a configured database. */ }
+  // Do not wait on the production database in a hosted static-build worker.
+  // The ISR request can load the current service list after deployment.
+  if (process.env.NEXT_PHASE !== 'phase-production-build') {
+    try {
+      const rows = await prisma.service.findMany({ where: { active: true }, orderBy: { name: 'asc' }, select: { slug: true, name: true, description: true, basePrice: true } });
+      if (rows.length) services = rows.map((service) => ({ ...service, basePrice: publishPrices ? service.basePrice : 0 }));
+    } catch { /* Public page remains quote-only without a configured database. */ }
+  }
   const schema = serviceSchema({ name: 'RO purifier service enquiries in Patna', serviceType: 'RO repair, installation, maintenance and spare-parts enquiries', description: 'Independent RO water purifier repair, installation, maintenance and spare-parts enquiries in Patna. Exact address, availability, scope and charges are confirmed directly.' });
   const crumbsLd = breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'RO service in Patna', path: '/ro-service-in-patna' }]);
   const wa = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent('Hi QuickFix, I need to enquire about RO service in Patna.')}`;

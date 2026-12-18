@@ -15,8 +15,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let products: { slug: string; updatedAt: Date }[] = [];
   let hasProducts = false;
 
-  try {
-    const [categoryRows, productRows, productCount] = await Promise.all([
+  // During Vercel's static build, publish the complete core sitemap without querying
+  // the production database. ISR refreshes it later and can include live catalogue URLs.
+  if (process.env.NEXT_PHASE !== 'phase-production-build') {
+    try {
+      const [categoryRows, productRows, productCount] = await Promise.all([
       prisma.category.findMany({
         where: { active: true, products: { some: { status: 'PUBLISHED', stock: { gt: 0 } } } },
         select: { slug: true }
@@ -32,7 +35,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     categories = categoryRows;
     products = productRows;
     hasProducts = productCount > 0;
-  } catch { /* Serve core local service URLs even if optional catalogue DB is unavailable. */ }
+    } catch { /* Serve core local service URLs even if optional catalogue DB is unavailable. */ }
+  }
 
   const urls: MetadataRoute.Sitemap = [
     ...corePaths.map((path) => ({ url: `${base}${path}` })),
