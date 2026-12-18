@@ -7,6 +7,9 @@ export const defaultSiteSeo: SiteSeo = {
   homeDescription: 'Enquire about RO repair, installation, filter replacement and maintenance in Patna. Share your purifier model and locality; confirm availability and charges before work.'
 };
 export async function getSiteSeo(): Promise<SiteSeo> {
+  // Avoid making production database queries while Vercel prerenders the static site.
+  // The next ISR/page request can still read the saved SEO settings at runtime.
+  if (process.env.NEXT_PHASE === 'phase-production-build') return defaultSiteSeo;
   try {
     const setting = await prisma.setting.findUnique({ where: { key: 'siteSeo' }, select: { value: true } });
     if (!setting || typeof setting.value !== 'object' || setting.value === null || Array.isArray(setting.value)) return defaultSiteSeo;

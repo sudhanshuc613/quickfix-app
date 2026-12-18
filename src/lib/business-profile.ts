@@ -14,6 +14,9 @@ function publicAddress(value: unknown) {
 }
 
 export const getBusinessProfile = cache(async (): Promise<BusinessProfile> => {
+  // Static pages are built in Vercel workers that may not be able to reach the production
+  // database. Use verified environment defaults at build time; ISR requests can read live settings.
+  if (process.env.NEXT_PHASE === 'phase-production-build') return defaults;
   try {
     const row = await prisma.setting.findUnique({ where: { key: 'businessProfile' }, select: { value: true } });
     if (!row || typeof row.value !== 'object' || row.value === null || Array.isArray(row.value)) return defaults;
